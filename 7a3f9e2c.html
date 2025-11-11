@@ -203,7 +203,8 @@
 
         function displayResults(seed, assignments, codes) {
             const encoded = encodeState(members, exclusions, seed, assignments);
-            const baseUrl = window.location.origin + window.location.pathname.replace('index.html', '') + 'view.html';
+            const basePath = window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1);
+            const baseUrl = window.location.origin + basePath + 'view.html';
 
             document.getElementById('displaySeed').textContent = seed;
 

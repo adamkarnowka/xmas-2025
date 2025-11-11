@@ -20,7 +20,7 @@ A simple, client-side Secret Santa name drawing app with exclusion rules and rep
 
 ### For Organizers (Admin)
 
-1. Open `index.html` in your browser
+1. Open the admin setup page in your browser
 2. Add all participants
 3. (Optional) Add exclusion rules for pairs that shouldn't be matched
 4. (Optional) Set a specific seed number for reproducible results
@@ -37,12 +37,7 @@ A simple, client-side Secret Santa name drawing app with exclusion rules and rep
 ## GitHub Pages Setup
 
 1. Create a new repository on GitHub
-2. Upload these files:
-   - `index.html`
-   - `view.html`
-   - `app.js`
-   - `style.css`
-   - `README.md`
+2. Upload all files from this project
 3. Go to repository Settings → Pages
 4. Select source branch (usually `main`)
 5. Click Save
@@ -55,6 +50,7 @@ A simple, client-side Secret Santa name drawing app with exclusion rules and rep
 - **Seeded PRNG** - Mulberry32 algorithm for reproducible randomness
 - **Base64 encoding** - State encoded in URL parameters
 - **Client-side only** - Complete privacy, no data sent to servers
+- **Admin page** - Protected with hashed filename for security
 
 ## Security & Privacy
 
