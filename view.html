@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa - View Assignment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎁 Secret Santa</h1>
+            <p>Enter your code to see who you're buying a gift for</p>
+        </header>
+
+        <div id="loginSection" class="card">
+            <h2>Enter Your Code</h2>
+            <div class="input-group-vertical">
+                <input type="text" id="codeInput" placeholder="Enter your 6-character code" maxlength="6" style="text-transform: uppercase;">
+                <button onclick="viewAssignment()" class="btn-large btn-primary">View Assignment</button>
+            </div>
+            <p class="help-text">Your code was provided by the event organizer</p>
+        </div>
+
+        <div id="assignmentSection" class="card" style="display: none;">
+            <div class="assignment-reveal">
+                <h2>🎅 Your Secret Santa Assignment</h2>
+                <div class="you-are">
+                    <span class="label">You are:</span>
+                    <span class="name" id="yourName"></span>
+                </div>
+                <div class="gift-arrow">🎁 ↓</div>
+                <div class="buying-for">
+                    <span class="label">You're buying a gift for:</span>
+                    <div class="recipient-name" id="recipientName"></div>
+                </div>
+                <div class="reminder">
+                    <p>🤫 Keep it secret! Don't tell anyone who you got.</p>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn-secondary">Close</button>
+        </div>
+
+        <div id="errorSection" class="card error-card" style="display: none;">
+            <h2>❌ Invalid Code</h2>
+            <p>The code you entered is not valid. Please check with your event organizer.</p>
+            <button onclick="resetView()" class="btn-secondary">Try Again</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function getStateFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('state');
+        }
+
+        function getCodeFromUrl() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get('code');
+        }
+
+        function viewAssignment(codeOverride) {
+            const code = codeOverride || document.getElementById('codeInput').value.trim().toUpperCase();
+            const encoded = getStateFromUrl();
+
+            if (!code) {
+                alert('Please enter your code');
+                return;
+            }
+
+            if (!encoded) {
+                alert('Invalid link. Please use the link provided by your organizer.');
+                return;
+            }
+
+            const result = verifyCode(code, encoded);
+
+            if (result) {
+                document.getElementById('yourName').textContent = result.member;
+                document.getElementById('recipientName').textContent = result.assignment;
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('assignmentSection').style.display = 'block';
+                document.getElementById('errorSection').style.display = 'none';
+            } else {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('errorSection').style.display = 'block';
+            }
+        }
+
+        function logout() {
+            resetView();
+        }
+
+        function resetView() {
+            document.getElementById('codeInput').value = '';
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('assignmentSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+        }
+
+        // Check if state parameter exists
+        if (!getStateFromUrl()) {
+            document.getElementById('loginSection').innerHTML = `
+                <h2>❌ Invalid Link</h2>
+                <p>This link is not valid. Please use the link provided by your Secret Santa organizer.</p>
+                <a href="index.html" class="btn-secondary">Create New Draw</a>
+            `;
+        } else {
+            // Check if code is in URL (direct member link)
+            const urlCode = getCodeFromUrl();
+            if (urlCode) {
+                // Auto-login with the code from URL
+                viewAssignment(urlCode);
+            }
+        }
+
+        // Allow Enter key to submit code
+        document.getElementById('codeInput')?.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') viewAssignment();
+        });
+    </script>
+</body>
+</html>
+
