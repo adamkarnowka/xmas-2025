@@ -26,7 +26,7 @@ function simpleHash(str) {
 // Validate and perform Secret Santa matching
 function performMatching(members, exclusions, seed) {
     if (members.length < 2) {
-        throw new Error('Need at least 2 members');
+        throw new Error('Potrzeba co najmniej 2 uczestników');
     }
 
     const rng = new SeededRandom(seed);
@@ -74,7 +74,7 @@ function performMatching(members, exclusions, seed) {
         }
     }
 
-    throw new Error('Could not find valid matching. Try adjusting exclusion rules or using a different seed.');
+    throw new Error('Nie udało się znaleźć prawidłowego dopasowania. Spróbuj dostosować zasady wykluczeń lub użyć innego ziarna.');
 }
 
 // Generate shareable codes for each member

@@ -1,50 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secret Santa - View Assignment</title>
+    <title>Losowanie Prezentów - Zobacz Przypisanie</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎁 Secret Santa</h1>
-            <p>Enter your code to see who you're buying a gift for</p>
+            <h1>🎁 Losowanie Prezentów</h1>
+            <p>Wpisz swój kod, aby zobaczyć komu kupujesz prezent</p>
         </header>
 
         <div id="loginSection" class="card">
-            <h2>Enter Your Code</h2>
+            <h2>Wpisz Swój Kod</h2>
             <div class="input-group-vertical">
-                <input type="text" id="codeInput" placeholder="Enter your 6-character code" maxlength="6" style="text-transform: uppercase;">
-                <button onclick="viewAssignment()" class="btn-large btn-primary">View Assignment</button>
+                <input type="text" id="codeInput" placeholder="Wpisz swój 6-znakowy kod" maxlength="6" style="text-transform: uppercase;">
+                <button onclick="viewAssignment()" class="btn-large btn-primary">Zobacz Przypisanie</button>
             </div>
-            <p class="help-text">Your code was provided by the event organizer</p>
+            <p class="help-text">Twój kod został dostarczony przez organizatora</p>
         </div>
 
         <div id="assignmentSection" class="card" style="display: none;">
             <div class="assignment-reveal">
-                <h2>🎅 Your Secret Santa Assignment</h2>
+                <h2>🎅 Twoje Przypisanie</h2>
                 <div class="you-are">
-                    <span class="label">You are:</span>
+                    <span class="label">Jesteś:</span>
                     <span class="name" id="yourName"></span>
                 </div>
                 <div class="gift-arrow">🎁 ↓</div>
                 <div class="buying-for">
-                    <span class="label">You're buying a gift for:</span>
+                    <span class="label">Kupujesz prezent dla:</span>
                     <div class="recipient-name" id="recipientName"></div>
                 </div>
                 <div class="reminder">
-                    <p>🤫 Keep it secret! Don't tell anyone who you got.</p>
+                    <p>🤫 Zachowaj to w tajemnicy! Nie mów nikomu kogo wylosowałeś.</p>
                 </div>
             </div>
-            <button onclick="logout()" class="btn-secondary">Close</button>
+            <button onclick="logout()" class="btn-secondary">Zamknij</button>
         </div>
 
         <div id="errorSection" class="card error-card" style="display: none;">
-            <h2>❌ Invalid Code</h2>
-            <p>The code you entered is not valid. Please check with your event organizer.</p>
-            <button onclick="resetView()" class="btn-secondary">Try Again</button>
+            <h2>❌ Nieprawidłowy Kod</h2>
+            <p>Kod, który wpisałeś nie jest prawidłowy. Proszę skontaktuj się z organizatorem.</p>
+            <button onclick="resetView()" class="btn-secondary">Spróbuj Ponownie</button>
         </div>
     </div>
 
@@ -65,12 +65,12 @@
             const encoded = getStateFromUrl();
 
             if (!code) {
-                alert('Please enter your code');
+                alert('Proszę wpisać swój kod');
                 return;
             }
 
             if (!encoded) {
-                alert('Invalid link. Please use the link provided by your organizer.');
+                alert('Nieprawidłowy link. Proszę użyć linku dostarczonego przez organizatora.');
                 return;
             }
 
@@ -102,9 +102,9 @@
         // Check if state parameter exists
         if (!getStateFromUrl()) {
             document.getElementById('loginSection').innerHTML = `
-                <h2>❌ Invalid Link</h2>
-                <p>This link is not valid. Please use the link provided by your Secret Santa organizer.</p>
-                <a href="index.html" class="btn-secondary">Create New Draw</a>
+                <h2>❌ Nieprawidłowy Link</h2>
+                <p>Ten link nie jest prawidłowy. Proszę użyć linku dostarczonego przez organizatora losowania.</p>
+                <a href="index.html" class="btn-secondary">Utwórz Nowe Losowanie</a>
             `;
         } else {
             // Check if code is in URL (direct member link)

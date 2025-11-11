@@ -1,6 +1,10 @@
-# 🎅 Secret Santa App
+# 🎅 Losowanie Prezentów / Secret Santa App
+
+Prosta aplikacja do losowania prezentów (Secret Santa) z zasadami wykluczeń i powtarzalnymi losowaniami przy użyciu wartości ziarna.
 
 A simple, client-side Secret Santa name drawing app with exclusion rules and repeatable draws using seed values.
+
+**Language / Język:** Polish / Polski
 
 ## Features
 

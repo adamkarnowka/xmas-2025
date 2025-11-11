@@ -1,68 +1,68 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secret Santa - Setup</title>
+    <title>Losowanie Prezentów - Konfiguracja</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎅 Secret Santa Setup</h1>
-            <p>Create your Secret Santa draw with custom rules</p>
+            <h1>🎅 Losowanie Prezentów</h1>
+            <p>Utwórz losowanie prezentów z własnymi zasadami</p>
         </header>
 
         <div class="card">
-            <h2>1. Add Members</h2>
+            <h2>1. Dodaj Uczestników</h2>
             <div class="input-group">
-                <input type="text" id="memberName" placeholder="Enter member name" maxlength="50">
-                <button onclick="addMember()" class="btn-primary">Add Member</button>
+                <input type="text" id="memberName" placeholder="Wpisz imię uczestnika" maxlength="50">
+                <button onclick="addMember()" class="btn-primary">Dodaj Uczestnika</button>
             </div>
             <div id="membersList" class="items-list"></div>
         </div>
 
         <div class="card">
-            <h2>2. Add Exclusion Rules (Optional)</h2>
-            <p class="help-text">Prevent specific pairs from being matched together</p>
+            <h2>2. Dodaj Zasady Wykluczeń (Opcjonalnie)</h2>
+            <p class="help-text">Zapobiegaj łączeniu konkretnych par ze sobą</p>
             <div class="input-group">
                 <select id="excludeFrom" class="select-input">
-                    <option value="">Select member...</option>
+                    <option value="">Wybierz osobę...</option>
                 </select>
                 <span class="arrow">→</span>
                 <select id="excludeTo" class="select-input">
-                    <option value="">Cannot draw...</option>
+                    <option value="">Nie może wylosować...</option>
                 </select>
-                <button onclick="addExclusion()" class="btn-secondary">Add Rule</button>
+                <button onclick="addExclusion()" class="btn-secondary">Dodaj Zasadę</button>
             </div>
             <div id="exclusionsList" class="items-list"></div>
         </div>
 
         <div class="card">
-            <h2>3. Set Seed (Optional)</h2>
-            <p class="help-text">Use the same seed to get the same results. Leave blank for random.</p>
+            <h2>3. Ustaw Ziarno (Opcjonalnie)</h2>
+            <p class="help-text">Użyj tego samego ziarna, aby uzyskać te same wyniki. Pozostaw puste dla losowego.</p>
             <div class="input-group">
-                <input type="number" id="seedInput" placeholder="Enter seed number (or leave blank)">
-                <button onclick="generateRandomSeed()" class="btn-secondary">Random Seed</button>
+                <input type="number" id="seedInput" placeholder="Wpisz numer ziarna (lub pozostaw puste)">
+                <button onclick="generateRandomSeed()" class="btn-secondary">Losowe Ziarno</button>
             </div>
         </div>
 
         <div class="card">
-            <button onclick="performDraw()" class="btn-large btn-primary">🎲 Perform Draw</button>
+            <button onclick="performDraw()" class="btn-large btn-primary">🎲 Wykonaj Losowanie</button>
         </div>
 
         <div id="resultsSection" class="card" style="display: none;">
-            <h2>✅ Draw Complete!</h2>
-            <p class="success-text">Share these personalized links with each member.</p>
+            <h2>✅ Losowanie Zakończone!</h2>
+            <p class="success-text">Udostępnij te spersonalizowane linki każdemu uczestnikowi.</p>
             
             <div class="seed-display">
-                <strong>Seed Used:</strong> <span id="displaySeed"></span>
-                <p class="help-text">Save this seed if you want to reproduce the same draw later</p>
+                <strong>Użyte Ziarno:</strong> <span id="displaySeed"></span>
+                <p class="help-text">Zapisz to ziarno, jeśli chcesz powtórzyć to samo losowanie później</p>
             </div>
 
             <div id="memberLinks" class="links-list"></div>
 
-            <button onclick="resetApp()" class="btn-secondary">Start New Draw</button>
+            <button onclick="resetApp()" class="btn-secondary">Rozpocznij Nowe Losowanie</button>
         </div>
     </div>
 
@@ -76,17 +76,17 @@
             const name = input.value.trim();
             
             if (!name) {
-                alert('Please enter a name');
+                alert('Proszę wpisać imię');
                 return;
             }
 
             if (members.includes(name)) {
-                alert('This member is already added');
+                alert('Ten uczestnik został już dodany');
                 return;
             }
 
             if (members.length >= 20) {
-                alert('Maximum 20 members allowed');
+                alert('Maksymalnie 20 uczestników');
                 return;
             }
 
@@ -107,14 +107,14 @@
         function updateMembersList() {
             const list = document.getElementById('membersList');
             if (members.length === 0) {
-                list.innerHTML = '<p class="empty-text">No members added yet</p>';
+                list.innerHTML = '<p class="empty-text">Nie dodano jeszcze żadnych uczestników</p>';
                 return;
             }
 
             list.innerHTML = members.map(member => `
                 <div class="item">
                     <span>${member}</span>
-                    <button onclick="removeMember('${member.replace(/'/g, "\\'")}')" class="btn-remove">Remove</button>
+                    <button onclick="removeMember('${member.replace(/'/g, "\\'")}')" class="btn-remove">Usuń</button>
                 </div>
             `).join('');
         }
@@ -125,8 +125,8 @@
             
             const options = members.map(m => `<option value="${m}">${m}</option>`).join('');
             
-            fromSelect.innerHTML = '<option value="">Select member...</option>' + options;
-            toSelect.innerHTML = '<option value="">Cannot draw...</option>' + options;
+            fromSelect.innerHTML = '<option value="">Wybierz osobę...</option>' + options;
+            toSelect.innerHTML = '<option value="">Nie może wylosować...</option>' + options;
         }
 
         function addExclusion() {
@@ -134,18 +134,18 @@
             const to = document.getElementById('excludeTo').value;
 
             if (!from || !to) {
-                alert('Please select both members');
+                alert('Proszę wybrać obie osoby');
                 return;
             }
 
             if (from === to) {
-                alert('Cannot exclude a member from themselves');
+                alert('Nie można wykluczyć osoby od samej siebie');
                 return;
             }
 
             const rule = `${from}|${to}`;
             if (exclusions.includes(rule)) {
-                alert('This rule already exists');
+                alert('Ta zasada już istnieje');
                 return;
             }
 
@@ -161,7 +161,7 @@
         function updateExclusionsList() {
             const list = document.getElementById('exclusionsList');
             if (exclusions.length === 0) {
-                list.innerHTML = '<p class="empty-text">No exclusion rules added</p>';
+                list.innerHTML = '<p class="empty-text">Nie dodano żadnych zasad wykluczeń</p>';
                 return;
             }
 
@@ -170,7 +170,7 @@
                 return `
                     <div class="item">
                         <span>${from} → ${to}</span>
-                        <button onclick="removeExclusion('${rule.replace(/'/g, "\\'")}')" class="btn-remove">Remove</button>
+                        <button onclick="removeExclusion('${rule.replace(/'/g, "\\'")}')" class="btn-remove">Usuń</button>
                     </div>
                 `;
             }).join('');
@@ -183,7 +183,7 @@
 
         function performDraw() {
             if (members.length < 2) {
-                alert('You need at least 2 members to perform a draw');
+                alert('Potrzebujesz co najmniej 2 uczestników, aby wykonać losowanie');
                 return;
             }
 
@@ -215,7 +215,7 @@
                         <div class="link-url">
                             <input type="text" value="${memberUrl}" readonly id="link-${member}">
                         </div>
-                        <button onclick="copyMemberLink('${member.replace(/'/g, "\\'")}')" class="btn-copy">Copy Link</button>
+                        <button onclick="copyMemberLink('${member.replace(/'/g, "\\'")}')" class="btn-copy">Kopiuj Link</button>
                     </div>
                 `;
             }).join('');
@@ -234,7 +234,7 @@
             
             const btn = event.target;
             const originalText = btn.textContent;
-            btn.textContent = '✓ Copied!';
+            btn.textContent = '✓ Skopiowano!';
             setTimeout(() => {
                 btn.textContent = originalText;
             }, 2000);
